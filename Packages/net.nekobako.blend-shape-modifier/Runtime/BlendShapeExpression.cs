@@ -6,6 +6,7 @@ namespace net.nekobako.BlendShapeModifier.Runtime
     internal enum BlendShapeExpressionType
     {
         Sample,
+        Transfer,
         Merge,
         FilterByAxis,
         FilterByMask,

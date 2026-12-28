@@ -99,6 +99,10 @@ export const main =
                 link: "/ja-jp/references/expressions/sample-expression",
               },
               {
+                text: "Transfer エクスプレッション",
+                link: "/ja-jp/references/expressions/transfer-expression",
+              },
+              {
                 text: "Merge エクスプレッション",
                 link: "/ja-jp/references/expressions/merge-expression",
               },

@@ -99,6 +99,10 @@ export const main =
                 link: "/references/expressions/sample-expression",
               },
               {
+                text: "Transfer Expression",
+                link: "/references/expressions/transfer-expression",
+              },
+              {
                 text: "Merge Expression",
                 link: "/references/expressions/merge-expression",
               },
