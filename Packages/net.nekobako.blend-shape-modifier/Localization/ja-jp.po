@@ -56,6 +56,18 @@ msgstr "名前"
 msgid "sample-expression-weight"
 msgstr "ウェイト"
 
+msgid "transfer-expression-renderer"
+msgstr "レンダラー"
+
+msgid "transfer-expression-name"
+msgstr "名前"
+
+msgid "transfer-expression-weight"
+msgstr "ウェイト"
+
+msgid "transfer-expression-max-distance"
+msgstr "最大距離"
+
 msgid "filter-by-axis-expression-position"
 msgstr "位置"
 

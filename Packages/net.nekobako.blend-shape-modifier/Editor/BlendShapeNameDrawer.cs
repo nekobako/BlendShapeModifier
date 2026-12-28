@@ -26,14 +26,13 @@ namespace net.nekobako.BlendShapeModifier.Editor
             {
                 var dropdown = new GUIUtils.GenericDropdown(CL4EE.Tr("shape"));
 
-                if (property.serializedObject.targetObject is BlendShapeModifier modifier
-                    && modifier.Renderer
-                    && modifier.Renderer.sharedMesh)
+                var renderer = FindRenderer(property);
+                if (renderer && renderer.sharedMesh)
                 {
-                    var item = dropdown.AddItem(modifier.Renderer.name);
-                    for (var i = 0; i < modifier.Renderer.sharedMesh.blendShapeCount; i++)
+                    var item = dropdown.AddItem(renderer.name);
+                    for (var i = 0; i < renderer.sharedMesh.blendShapeCount; i++)
                     {
-                        var name = modifier.Renderer.sharedMesh.GetBlendShapeName(i);
+                        var name = renderer.sharedMesh.GetBlendShapeName(i);
                         item.AddItem(name, () => SetShapeName(name));
                     }
                 }
@@ -56,6 +55,18 @@ namespace net.nekobako.BlendShapeModifier.Editor
         public override float GetPropertyHeight(SerializedProperty property, GUIContent content)
         {
             return EditorGUI.GetPropertyHeight(property, content, true);
+        }
+
+        private SkinnedMeshRenderer FindRenderer(SerializedProperty property)
+        {
+            var rendererFieldName = ((BlendShapeNameAttribute)attribute).RendererFieldName;
+            if (string.IsNullOrEmpty(rendererFieldName))
+            {
+                return property.serializedObject.targetObject is BlendShapeModifier modifier ? modifier.Renderer : null;
+            }
+
+            var parentPath = property.propertyPath[..(property.propertyPath.LastIndexOf('.') + 1)];
+            return property.serializedObject.FindProperty(parentPath + rendererFieldName).objectReferenceValue as SkinnedMeshRenderer;
         }
     }
 }
